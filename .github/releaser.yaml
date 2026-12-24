@@ -17,3 +17,8 @@ release:
             app_id_var: MAINTENANCE_APP_ID
             installation_id_var: MAINTENANCE_APP_INST_ID
             private_key_secret: MAINTENANCE_APP_PEM
+# The generated workflow announces a published release and a failed run on
+# Discord, with notifier: https://github.com/bombfork/notifier
+notify:
+    discord:
+        webhook_secret: DISCORD_TECH_WEBHOOK

@@ -16,7 +16,7 @@ The project uses the three bombfork tools, as every bombfork project does. Do no
 
 - **releaser** (`.github/releaser.yaml`, `.github/workflows/releaser.yml`): pending-release pull request and changelog from the commits, release on merge. The workflow is generated: do not edit it, run `releaser generate` again.
 - **updater** (`.github/updater.yaml`, `.github/workflows/updater.yml`): weekly dependency pull requests, `deps(<scope>)` commits. The workflow belongs to the repository and can be edited.
-- **notifier**: steps in `updater.yml` and `.github/workflows/notify-release.yml`. Any other notification from a workflow is one more step using the `bombfork/notifier` action.
+- **notifier**: the two tools write its steps themselves. releaser announces a published release and a failed run, from the `notify` block of `.github/releaser.yaml`; updater announces the pull requests it opened and its failures, from `updater generate --discord-webhook-secret`. The announcements come after the work and never stop it. Any other notification from a workflow is one more step using the `bombfork/notifier` action.
 
 ## Conventions
 
