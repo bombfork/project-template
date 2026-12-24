@@ -23,4 +23,4 @@ Pull requests are merged by rebase: every commit lands on `main` as is, follows 
 |---|---|---|
 | Releases | [releaser](https://github.com/bombfork/releaser) | `.github/releaser.yaml`, `.github/workflows/releaser.yml` |
 | Dependency updates | [updater](https://github.com/bombfork/updater) | `.github/updater.yaml`, `.github/workflows/updater.yml` |
-| Notifications | [notifier](https://github.com/bombfork/notifier) | steps in `updater.yml`, `.github/workflows/notify-release.yml` |
+| Notifications | [notifier](https://github.com/bombfork/notifier) | steps written by the two tools in `releaser.yml` (the `notify` block of `.github/releaser.yaml`) and in `updater.yml` |
