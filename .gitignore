@@ -1,0 +1,8 @@
+# Release artifacts
+/dist/
+
+# Claude dotfolder
+.claude/
+
+# dotenv
+.env.yaml
