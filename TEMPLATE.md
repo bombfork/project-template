@@ -30,6 +30,17 @@ Steps 3 to 8 go through a pull request once the ruleset of step 2 is in place.
 ## Maintaining the template
 
 - The template runs updater on itself, which keeps the pinned actions, `mise.lock` and the generated releaser workflow up to date, and with them what a new repository starts from.
+- `.github/workflows/updater.yml` is what `updater generate` writes, announcements included, with nothing added by hand:
+
+  ```bash
+  mise x github:bombfork/updater -- updater generate --force \
+    --app-id-var MAINTENANCE_APP_ID \
+    --app-installation-id-var MAINTENANCE_APP_INST_ID \
+    --app-private-key-secret MAINTENANCE_APP_PEM \
+    --discord-webhook-secret DISCORD_TECH_WEBHOOK
+  ```
+
+  Run it again when a new updater changes what `generate` writes: updater moves the pins of the file, not its content.
 - The template is never released. Its `releaser` workflow is disabled in the settings of the repository (`gh workflow disable releaser`); the file stays, since new repositories need it. Disabling is a setting of this repository, not a file: a template does not pass it on.
 - The template is public, for the reason given above: private, it could neither run updater on itself nor protect `main`.
 - A change to a convention shared by the projects (commit types, ruleset, CI jobs) is made here first.
