@@ -12,6 +12,8 @@ This file comes with [bombfork/project-template](https://github.com/bombfork/pro
 
 The workflows authenticate with what the organization provides to every repository: the maintenance GitHub App (`vars.MAINTENANCE_APP_ID`, `vars.MAINTENANCE_APP_INST_ID`, `secrets.MAINTENANCE_APP_PEM`) and `secrets.DISCORD_TECH_WEBHOOK`. Outside the bombfork organization, provide them under the same names.
 
+**A private repository gets less.** On the GitHub Free plan, the organization's secrets and variables reach the workflows of a private repository as empty strings, although the API lists them, and a private repository cannot have a ruleset. There, releaser and updater stop with "app-id ... must be set" and notifier with "NOTIFIER_DISCORD_WEBHOOK_URL is not set", until the two variables and two secrets above are also defined on the repository itself.
+
 ## To do in a new repository
 
 1. **Install the tools and the hooks**: `mise install`.
@@ -29,5 +31,5 @@ Steps 3 to 8 go through a pull request once the ruleset of step 2 is in place.
 
 - The template runs updater on itself, which keeps the pinned actions, `mise.lock` and the generated releaser workflow up to date, and with them what a new repository starts from.
 - The template is never released. Its `releaser` workflow is disabled in the settings of the repository (`gh workflow disable releaser`); the file stays, since new repositories need it. Disabling is a setting of this repository, not a file: a template does not pass it on.
-- The template is private, so it has no ruleset (see step 2): pull requests and their checks are a discipline here, not an obligation.
+- The template is public, for the reason given above: private, it could neither run updater on itself nor protect `main`.
 - A change to a convention shared by the projects (commit types, ruleset, CI jobs) is made here first.
