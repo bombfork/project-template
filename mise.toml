@@ -1,0 +1,41 @@
+[tools]
+# Must match the package version in hk.pkl.
+hk = "2.18.0"
+pkl = "latest"
+
+[hooks]
+postinstall = "hk install --mise"
+
+[tasks."hooks:install"]
+description = "install the git hooks defined in hk.pkl"
+run = "hk install --mise"
+
+[tasks.lint]
+description = "lint"
+run = "hk check --all"
+
+# build and test are what CI and the per-commit check run: replace their
+# commands with those of the project, and keep the task names.
+[tasks.build]
+description = "build"
+run = 'echo "nothing to build yet: set the build task in mise.toml"'
+
+[tasks.test]
+description = "test"
+run = 'echo "nothing to test yet: set the test task in mise.toml"'
+
+[tasks.ci]
+description = "run lint, build, test without modifying files"
+depends = ["lint", "build", "test"]
+
+[tasks."commits:check"]
+description = "check that commits follow Conventional Commits; pass a range after --, default origin/main..HEAD"
+run = "scripts/check-commits.sh"
+
+[tasks."commits:test"]
+description = "run the ci task on every commit; pass a range after --, default origin/main..HEAD"
+run = "scripts/test-commits.sh"
+
+[tasks."repo:setup"]
+description = "apply the bombfork repository settings and branch ruleset on GitHub; pass owner/name after --, default the origin of this clone"
+run = "scripts/repo-setup.sh"

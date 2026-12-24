@@ -1,0 +1,24 @@
+name: notify-release
+
+# Announces a published release with notifier:
+# https://github.com/bombfork/notifier
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: bombfork/notifier@3c74a892494ad8b7d9d3d494ee2816f91cf8c441 # v0.1.0
+        with:
+          version: v0.1.0
+          channels: discord
+          discord-webhook-url: ${{ secrets.DISCORD_TECH_WEBHOOK }}
+          status: success
+          title: ${{ github.repository }} ${{ github.event.release.tag_name }} is released
+          url: ${{ github.event.release.html_url }}

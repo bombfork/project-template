@@ -1,0 +1,19 @@
+# Configuration of releaser: https://github.com/bombfork/releaser
+#
+# The generic adapter without build nor version locations releases a tag and
+# its changelog, nothing else. Set adapter.build to attach artifacts and
+# adapter.version.locations to bump a version written in the sources, or
+# switch to the adapter of the project's stack.
+adapter:
+    type: generic
+commit:
+    conventions:
+        deps: patch
+release:
+    default_branch: main
+    auth:
+        mode: github_app
+        app:
+            app_id_var: MAINTENANCE_APP_ID
+            installation_id_var: MAINTENANCE_APP_INST_ID
+            private_key_secret: MAINTENANCE_APP_PEM
