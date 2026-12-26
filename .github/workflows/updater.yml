@@ -62,9 +62,9 @@ jobs:
         # through, or a secret that is not set, does not make the run a
         # failure. The step still shows as failed in the run.
         continue-on-error: true
-        uses: bombfork/notifier@3c74a892494ad8b7d9d3d494ee2816f91cf8c441 # v0.1.0
+        uses: bombfork/notifier@63879db2fbec4debfa0db149ba7574cf37a0fea8 # v0.1.1
         with:
-          version: v0.1.0
+          version: v0.1.1
           channels: discord
           discord-webhook-url: ${{ secrets.DISCORD_TECH_WEBHOOK }}
           status: info
@@ -72,9 +72,9 @@ jobs:
           message: ${{ steps.updater.outputs.opened }}
       - name: Announce a failure
         if: ${{ failure() }}
-        uses: bombfork/notifier@3c74a892494ad8b7d9d3d494ee2816f91cf8c441 # v0.1.0
+        uses: bombfork/notifier@63879db2fbec4debfa0db149ba7574cf37a0fea8 # v0.1.1
         with:
-          version: v0.1.0
+          version: v0.1.1
           channels: discord
           discord-webhook-url: ${{ secrets.DISCORD_TECH_WEBHOOK }}
           status: failure
